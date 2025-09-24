@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MeshGuard</string>
+    <string name="permission_bluetooth_rationale">Bluetooth permission is required for peer-to-peer messaging without internet.</string>
+    <string name="permission_location_rationale">Location permission is required to discover nearby devices via Bluetooth.</string>
+    <string name="permission_notification_rationale">Notification permission is required to alert you of new messages.</string>
+    <string name="nickname_hint">nickname</string>
+    <string name="message_hint">type a message…</string>
+    <string name="channel_password_hint">Password</string>
+    <string name="join_channel">Join Channel</string>
+    <string name="leave_channel">Leave</string>
+
+    <!-- Emergency Features -->
+    <string name="emergency_mode">Emergency Mode</string>
+    <string name="emergency_active">🚨 EMERGENCY MODE ACTIVE</string>
+    <string name="activate_emergency">Activate Emergency</string>
+    <string name="deactivate_emergency">Deactivate</string>
+    <string name="send_sos">Send SOS</string>
+    <string name="share_location">Share Location</string>
+    <string name="flashlight">Flashlight</string>
+    <string name="battery_info">Battery Info</string>
+    <string name="scan_devices">Scan for Devices</string>
+    <string name="mesh_connected">Mesh Connected</string>
+    <string name="offline_mode">Offline Mode</string>
+    <string name="devices_nearby">devices nearby</string>
+    <string name="system_status">System Status</string>
+    <string name="offline_features">Offline Features</string>
+    <string name="sos_message">🆘 SOS - Emergency assistance needed</string>
+    <string name="location_shared">📍 Location shared</string>
+    <string name="low_battery_warning">🔋 Low battery warning</string>
+    <string name="emergency_activated">🚨 Emergency mode activated</string>
+    
+    <!-- Additional strings -->
+    <string name="send_message">Send</string>
+    <string name="show_commands">Show commands</string>
+    <string name="back">Back</string>
+    <string name="people">People</string>
+    <string name="connected_peers">Connected Peers</string>
+    <string name="no_one_connected">No one is connected.</string>
+</resources>
