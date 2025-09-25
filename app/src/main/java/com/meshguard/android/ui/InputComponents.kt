@@ -117,9 +117,9 @@ fun MessageInput(
     value: TextFieldValue,
     onValueChange: (TextFieldValue) -> Unit,
     onSend: () -> Unit,
-    selectedPrivatePeer: String?,
-    currentChannel: String?,
-    nickname: String,
+    _selectedPrivatePeer: String?,
+    _currentChannel: String?,
+    _nickname: String,
     modifier: Modifier = Modifier
 ) {
     val isFocused = remember { mutableStateOf(false) }

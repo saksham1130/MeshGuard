@@ -4,13 +4,13 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.automirrored.filled.Forward
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -21,7 +21,7 @@ fun MessageActionsMenu(
     onDelete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val clipboardManager = LocalClipboardManager.current
+    val clipboard = LocalClipboardManager.current
     
     Card(
         modifier = modifier,
@@ -37,7 +37,7 @@ fun MessageActionsMenu(
             // Copy action
             TextButton(
                 onClick = {
-                    clipboardManager.setText(AnnotatedString(message))
+                    clipboard.setText(androidx.compose.ui.text.AnnotatedString(message))
                     onDismiss()
                 },
                 modifier = Modifier.fillMaxWidth()
@@ -66,7 +66,7 @@ fun MessageActionsMenu(
                     horizontalArrangement = Arrangement.Start,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Icon(Icons.Filled.Forward, contentDescription = "Forward")
+                    Icon(Icons.AutoMirrored.Filled.Forward, contentDescription = "Forward")
                     Spacer(modifier = Modifier.width(8.dp))
                     Text("Forward")
                 }

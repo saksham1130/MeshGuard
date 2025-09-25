@@ -15,7 +15,7 @@ import kotlinx.coroutines.CoroutineScope
 
 class BluetoothMeshService(
     application: Application,
-    notificationManager: NotificationManager,
+    @Suppress("UNUSED_PARAMETER") _notificationManager: NotificationManager,
     private val peerManager: com.meshguard.android.data.PeerManager,
     private val deviceIdManager: DeviceIDManager,
     private val encryptionService: NoiseEncryptionService,
@@ -24,6 +24,7 @@ class BluetoothMeshService(
 ) {
 
     // Properties
+    @Suppress("UnnecessaryVariable")
     var myPeerId: String // Changed from lateinit var to var, removed custom setter
 
     val messageHandler: MessageHandler
@@ -70,7 +71,8 @@ class BluetoothMeshService(
         messageHandler.packetSender = packetRelayManager
     }
 
-    fun setDelegate(delegate: MeshDelegateHandler) {
+    @Suppress("UNUSED_PARAMETER")
+    fun setDelegate(_delegate: MeshDelegateHandler) {
         // Stub
     }
 
@@ -93,12 +95,14 @@ class BluetoothMeshService(
         return peerManager.getPeerNicknames()
     }
 
-    fun sendPrivateMessage(content: String, peerID: String, recipientNickname: String, messageId: String) {
+    @Suppress("UNUSED_PARAMETER")
+    fun sendPrivateMessage(content: String, peerID: String, _recipientNickname: String, _messageId: String) {
         Log.d(TAG, "Sending private message to $peerID: $content (temporarily disabled)")
         // Temporarily disabled due to encryption issues
     }
 
-    fun sendChannelMessage(payload: Any, channel: String) {
+    @Suppress("UNUSED_PARAMETER")
+    fun sendChannelMessage(payload: Any, _channel: String) {
         // TODO: Implement channel-specific encryption and routing
         Log.w(TAG, "sendChannelMessage not yet fully implemented.")
         sendPublicMessage(payload) // For now, treat channel messages as public
@@ -134,20 +138,21 @@ class BluetoothMeshService(
         }
     }
 
-    fun getPeerRSSI(peerID: String): Int {
+    @Suppress("UNUSED_PARAMETER")
+    fun getPeerRSSI(_peerID: String): Int {
         // Stub: Return a default value for now
         return -60
     }
 
-    fun sendReadReceipt(messageId: String, peerID: String, myNickname: String) {
+    fun sendReadReceipt(_messageId: String, _peerID: String, _myNickname: String) {
         // Stub
     }
 
-    fun hasEstablishedSession(peerID: String): Boolean {
+    fun hasEstablishedSession(_peerID: String): Boolean {
         return false // Temporarily disabled
     }
 
-    fun initiateHandshake(peerID: String) {
+    fun initiateHandshake(_peerID: String) {
         // This method is called by PrivateChatManager to initiate a handshake.
         // We need to get the recipient's public key to pass to encryptionService.initiateHandshake.
         // For now, we'll use a dummy public key or retrieve it from a known source.

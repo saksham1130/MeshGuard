@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Forward
+import androidx.compose.material.icons.automirrored.filled.Forward
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -22,7 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.text.AnnotatedString
+
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -33,7 +33,7 @@ fun SimpleMessageActions(
     onDelete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val clipboardManager = LocalClipboardManager.current
+    val clipboard = LocalClipboardManager.current
     
     Card(
         modifier = modifier,
@@ -45,7 +45,7 @@ fun SimpleMessageActions(
             // Copy
             TextButton(
                 onClick = {
-                    clipboardManager.setText(AnnotatedString(message))
+                    clipboard.setText(androidx.compose.ui.text.AnnotatedString(message))
                     onDismiss()
                 },
                 modifier = Modifier.fillMaxWidth()
@@ -72,7 +72,7 @@ fun SimpleMessageActions(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Icon(Icons.Filled.Forward, contentDescription = "Forward")
+                    Icon(Icons.AutoMirrored.Filled.Forward, contentDescription = "Forward")
                     Spacer(modifier = Modifier.width(8.dp))
                     Text("Forward")
                 }

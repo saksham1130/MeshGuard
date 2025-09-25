@@ -48,14 +48,16 @@ class NoiseEncryptionService(private val context: Context) {
         return "DUMMY_FINGERPRINT_${peerID}".toByteArray(Charsets.UTF_8)
     }
 
-    fun initiateHandshake(peerID: String, recipientPublicKey: ByteArray): ByteArray? {
+    @Suppress("UNUSED_PARAMETER")
+    fun initiateHandshake(peerID: String, _recipientPublicKey: ByteArray): ByteArray? {
         Log.d(TAG, "Initiating handshake for $peerID (dummy).")
         sessions[peerID] = NoiseSession(peerID, null, null, state = NoiseSession.NoiseSessionState.STATE_TRANSPORT)
         onPeerAuthenticated?.invoke(peerID, getPeerFingerprint(peerID)?.toHexString() ?: "")
         return "DUMMY_HANDSHAKE_DATA".toByteArray(Charsets.UTF_8)
     }
 
-    fun processHandshakeMessage(data: ByteArray, peerID: String): ByteArray? {
+    @Suppress("UNUSED_PARAMETER")
+    fun processHandshakeMessage(_data: ByteArray, peerID: String): ByteArray? {
         Log.d(TAG, "Processing handshake message from $peerID (dummy).")
         sessions[peerID] = NoiseSession(peerID, null, null, state = NoiseSession.NoiseSessionState.STATE_TRANSPORT)
         onPeerAuthenticated?.invoke(peerID, getPeerFingerprint(peerID)?.toHexString() ?: "")
@@ -87,21 +89,25 @@ class NoiseEncryptionService(private val context: Context) {
         Log.d(TAG, "NoiseEncryptionService shut down (dummy).")
     }
 
-    fun setChannelPassword(password: String, channel: String) {
+    @Suppress("UNUSED_PARAMETER")
+    fun setChannelPassword(_password: String, _channel: String) {
         Log.w(TAG, "setChannelPassword not yet fully implemented (dummy).")
     }
 
-    fun encryptChannelMessage(message: String, channel: String): ByteArray? {
+    @Suppress("UNUSED_PARAMETER")
+    fun encryptChannelMessage(_message: String, _channel: String): ByteArray? {
         Log.w(TAG, "encryptChannelMessage not yet fully implemented (dummy).")
         return null
     }
 
-    fun decryptChannelMessage(encryptedData: ByteArray, channel: String): String? {
+    @Suppress("UNUSED_PARAMETER")
+    fun decryptChannelMessage(_encryptedData: ByteArray, _channel: String): String? {
         Log.w(TAG, "decryptChannelMessage not yet fully implemented (dummy).")
         return null
     }
 
-    fun removeChannelPassword(channel: String) {
+    @Suppress("UNUSED_PARAMETER")
+    fun removeChannelPassword(_channel: String) {
         Log.w(TAG, "removeChannelPassword not yet fully implemented (dummy).")
     }
 

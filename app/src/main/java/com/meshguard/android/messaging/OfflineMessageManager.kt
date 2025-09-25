@@ -49,7 +49,7 @@ class OfflineMessageManager(
         return message.toString()
     }
     
-    private fun deserializeMessage(data: String): ChatMessage {
+    private fun deserializeMessage(_data: String): ChatMessage {
         // TODO: Implement JSON deserialization
         throw NotImplementedError("Message deserialization not implemented")
     }

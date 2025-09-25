@@ -1,133 +1,111 @@
 plugins {
-    alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
-    alias(libs.plugins.kotlin.parcelize)
-    alias(libs.plugins.kotlin.ksp)
-    alias(libs.plugins.kotlin.compose)
-    id("com.google.gms.google-services")
-}
-
-dependencies {
-    // Core Android
-    implementation(libs.androidx.appcompat)
-    implementation(libs.google.android.material)
-
-    // Compose
-    implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.bundles.compose)
-
-    // Room
-    implementation(libs.androidx.room.runtime)
-    implementation(libs.androidx.room.ktx)
-    ksp(libs.androidx.room.compiler)
-    ksp {
-        arg("room.schemaLocation", "$projectDir/schemas")
-    }
-
-    // DataStore
-    implementation("androidx.datastore:datastore-preferences:1.1.1")
-
-    // Lifecycle
-    implementation(libs.androidx.lifecycle.runtime.ktx)
-    implementation(libs.androidx.lifecycle.viewmodel.compose)
-
-    // Google Nearby Connections
-    implementation(libs.google.play.services.nearby)
-
-    // Gson
-    implementation(libs.gson)
-
-    // Accompanist
-    implementation(libs.accompanist.permissions)
-    implementation(libs.accompanist.navigation.animation)
-
-    // Navigation
-    implementation(libs.androidx.navigation.compose)
-    
-    // Animation
-    implementation("androidx.compose.animation:animation:1.6.0")
-    implementation("androidx.compose.animation:animation-core:1.6.0")
-    
-    // Coroutines
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
-
-        // Security
-    implementation(libs.androidx.security.crypto)
-        // implementation(libs.google.tink.android)
-    
-    
-    
-    
-    
-
-    // Compose LiveData integration
-    implementation(libs.androidx.compose.runtime.livedata)
-
-    // Testing
-    testImplementation(libs.junit)
-    debugImplementation(libs.androidx.compose.ui.tooling)
-    debugImplementation(libs.androidx.compose.ui.tooling.preview)
+    alias(libs.plugins.androidApplication)
+    alias(libs.plugins.jetbrainsKotlinAndroid)
+    id("kotlin-parcelize")
+    alias(libs.plugins.ksp)
 }
 
 android {
     namespace = "com.meshguard.android"
-    compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdk = 34
 
     defaultConfig {
         applicationId = "com.meshguard.android"
-        minSdk = libs.versions.minSdk.get().toInt()
-        targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 6
-        versionName = "0.8"
+        minSdk = 21
+        targetSdk = 34
+        versionCode = 1
+        versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        vectorDrawables.useSupportLibrary = true
+        vectorDrawables {
+            useSupportLibrary = true
+        }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
         }
     }
-
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
     }
-
-    sourceSets {
-        getByName("main") {
-            java.srcDir("src/main/java")
-        }
+    kotlinOptions {
+        jvmTarget = "1.8"
     }
-
-    kotlin {
-        compilerOptions {
-            jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8
-            freeCompilerArgs.add("-opt-in=androidx.compose.material3.ExperimentalMaterial3Api")
-            freeCompilerArgs.add("-opt-in=androidx.compose.animation.ExperimentalAnimationApi")
-            freeCompilerArgs.add("-opt-in=com.google.accompanist.permissions.ExperimentalPermissionsApi")
-        }
-    }
-
     buildFeatures {
         compose = true
     }
-    
-    androidResources {
-        noCompress += "mp4"
+    composeOptions {
+        kotlinCompilerExtensionVersion = libs.versions.composeCompiler.get()
     }
+    packaging {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
+    }
+}
 
-    lint {
-        // baseline = file("lint-baseline.xml") // Temporarily removed to show all warnings
-        // abortOnError = false // Temporarily removed to show all warnings
-        // checkReleaseBuilds = false // Temporarily removed to show all warnings
-        disable += "StateFlowValueCalledInComposition"
-        disable += "CoroutineCreationDuringComposition"
-    }
+dependencies {
+
+    implementation(libs.core.ktx)
+    implementation(libs.lifecycle.runtime.ktx)
+    implementation(libs.activity.compose)
+    implementation(platform(libs.compose.bom))
+    implementation(libs.ui)
+    implementation(libs.ui.graphics)
+    implementation(libs.ui.tooling.preview)
+    implementation(libs.material3)
+    implementation(libs.appcompat)
+    implementation(libs.material)
+
+    // Navigation
+    implementation(libs.navigation.compose)
+
+    // Room
+    implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
+    ksp(libs.room.compiler)
+
+    // Datastore
+    implementation(libs.datastore.preferences)
+
+    // Gson
+    implementation(libs.gson)
+
+    // Accompanist
+    implementation(libs.accompanist.permissions)
+
+    // Media3
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.ui)
+
+    // Security
+    implementation(libs.security.crypto)
+
+    // Coroutines
+    implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.kotlinx.coroutines.android)
+
+    // Nearby
+    implementation(libs.play.services.nearby)
+
+    // Icons
+    implementation(libs.compose.material.icons.extended)
+
+    // ViewModel
+    implementation(libs.lifecycle.viewmodel.compose)
+
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.espresso.core)
+    androidTestImplementation(platform(libs.compose.bom))
+    androidTestImplementation(libs.ui.test.junit4)
+    debugImplementation(libs.ui.tooling)
+    debugImplementation(libs.ui.test.manifest)
 }

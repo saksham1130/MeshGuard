@@ -37,13 +37,13 @@ class MeshNetworkOptimizer {
         val nodes = _networkNodes.value
         val scores = nodes.values
             .filter { it.id != targetNodeId }
-            .map { node -> calculateRouteScore(node, targetNodeId, messageSize) }
+            .map { node -> calculateRouteScore(node, messageSize) }
             .sortedByDescending { it.score }
         
         return scores.take(3).map { it.nodeId } // Top 3 routes
     }
     
-    private fun calculateRouteScore(node: NetworkNode, targetId: String, messageSize: Int): RouteScore {
+    private fun calculateRouteScore(node: NetworkNode, messageSize: Int): RouteScore {
         // Battery efficiency (higher battery = better score)
         val batteryScore = node.batteryLevel
         

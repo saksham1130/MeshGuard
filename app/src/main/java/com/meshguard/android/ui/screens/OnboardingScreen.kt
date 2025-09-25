@@ -2,13 +2,29 @@ package com.meshguard.android.ui.screens
 
 import android.util.Log
 import androidx.activity.result.ActivityResultLauncher
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import com.meshguard.android.ui.components.PermissionRequestDialog
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.Error
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -97,15 +113,37 @@ fun PermissionExplanationContent(
         modifier = Modifier.padding(bottom = 8.dp)
     )
 
-    permissionCategories.forEach { category ->
-        PermissionCategoryItem(category = category)
+    var selectedCategory by remember { mutableStateOf<PermissionCategory?>(null) }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxWidth().height(300.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        items(
+            items = permissionCategories,
+            key = { it.type }
+        ) { category ->
+            PermissionCategoryItem(
+                category = category,
+                onClick = { selectedCategory = category }
+            )
+        }
+    }
+
+    selectedCategory?.let { category ->
+        PermissionRequestDialog(
+            permissionCategory = category,
+            onDismiss = { selectedCategory = null },
+            onConfirm = {
+                selectedCategory = null
+                onboardingCoordinator.requestPermissions(permissionLauncher)
+            }
+        )
     }
 
     Spacer(modifier = Modifier.height(24.dp))
 
-    
-
-AnimatedButton(
+    AnimatedButton(
         onClick = {
             Log.d("OnboardingScreen", "'Grant Permissions' button clicked")
             onboardingCoordinator.requestPermissions(permissionLauncher)
@@ -122,22 +160,58 @@ AnimatedButton(
 }
 
 @Composable
-fun PermissionCategoryItem(category: PermissionCategory) {
-    Column(modifier = Modifier.padding(vertical = 4.dp)) {
-        Text(
-            text = category.nameValue,
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onBackground
-        )
-        Text(
-            text = category.description,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f)
-        )
-        Text(
-            text = "Status: ${if (category.isGranted) "Granted" else "Denied"}",
-            style = MaterialTheme.typography.labelSmall,
-            color = if (category.isGranted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
-        )
+fun PermissionCategoryItem(
+    category: PermissionCategory,
+    onClick: () -> Unit
+) {
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
+        shape = MaterialTheme.shapes.medium,
+        tonalElevation = 2.dp
+    ) {
+        Row(
+            modifier = Modifier
+                .padding(16.dp)
+                .fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = category.nameValue,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = category.description,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(
+                        imageVector = if (category.isGranted) Icons.Default.CheckCircle else Icons.Default.Error,
+                        contentDescription = null,
+                        tint = if (category.isGranted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
+                    )
+                    Text(
+                        text = if (category.isGranted) "Granted" else "Required",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = if (category.isGranted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
+                    )
+                }
+            }
+            Icon(
+                imageVector = Icons.Default.ChevronRight,
+                contentDescription = "View details",
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
     }
 }

@@ -117,7 +117,7 @@ class IntelligentMeshRouter {
     }
     
     private fun calculateRouteCost(
-        currentNode: NodeMetrics,
+        _currentNode: NodeMetrics,
         nextNode: NodeMetrics,
         dataSize: Int
     ): Float {

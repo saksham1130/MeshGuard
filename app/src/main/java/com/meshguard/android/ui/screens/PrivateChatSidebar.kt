@@ -8,12 +8,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.Card
-import androidx.compose.material.Icon
-import androidx.compose.material.IconButton
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
-import androidx.compose.material.TopAppBar
+import androidx.compose.material3.Card
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
@@ -23,6 +24,7 @@ import androidx.navigation.NavController
 import com.meshguard.android.data.Peer
 import com.meshguard.android.ui.viewmodel.SharedViewModel
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PrivateChatSidebar(navController: NavController, sharedViewModel: SharedViewModel, onCloseDrawer: () -> Unit) {
     val nearbyPeers by sharedViewModel.peers.collectAsState(emptyList<Peer>())
@@ -34,7 +36,7 @@ fun PrivateChatSidebar(navController: NavController, sharedViewModel: SharedView
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-            title = { Text("Private Chat", color = MaterialTheme.colors.onSurface) },
+            title = { Text("Private Chat", color = MaterialTheme.colorScheme.onSurface) },
             navigationIcon = {
                 IconButton(onClick = onCloseDrawer) {
                     Icon(Icons.Default.Close, contentDescription = "Close Private Chat")
@@ -43,7 +45,7 @@ fun PrivateChatSidebar(navController: NavController, sharedViewModel: SharedView
         )
         Spacer(modifier = Modifier.height(8.dp))
         if (nearbyPeers.isEmpty()) {
-            Text("No nearby devices found for private chat.", modifier = Modifier.padding(16.dp), color = MaterialTheme.colors.onSurface)
+            Text("No nearby devices found for private chat.", modifier = Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onSurface)
         } else {
             LazyColumn(
                 modifier = Modifier.fillMaxWidth().weight(1f),
@@ -78,8 +80,8 @@ fun PrivateChatSidebar(navController: NavController, sharedViewModel: SharedView
                             }
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
-                                                    Text(text = peer.name, style = MaterialTheme.typography.subtitle1)
-                            Text(text = peer.id, style = MaterialTheme.typography.body2, color = MaterialTheme.colors.onSurface)
+                                                    Text(text = peer.name, style = MaterialTheme.typography.titleMedium)
+                            Text(text = peer.id, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
                         }
                     }
                 }

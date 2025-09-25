@@ -2,9 +2,9 @@ package com.meshguard.android.ui.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.Button
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,14 +32,14 @@ fun WelcomeScreen(navController: NavController, sharedViewModel: SharedViewModel
         
         Text(
             text = "Welcome to MeshGuard!",
-            style = MaterialTheme.typography.h4,
-            color = MaterialTheme.colors.onBackground,
+            style = MaterialTheme.typography.headlineMedium,
+            color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.padding(bottom = 16.dp)
         )
         Text(
             text = "MeshGuard is a decentralized, peer-to-peer chat application. Connect with nearby devices without internet!",
-            style = MaterialTheme.typography.body1,
-            color = MaterialTheme.colors.onBackground.copy(alpha = 0.7f),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
             modifier = Modifier.padding(horizontal = 32.dp)
         )
         Spacer(modifier = Modifier.height(32.dp))

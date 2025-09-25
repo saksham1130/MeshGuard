@@ -25,8 +25,16 @@ import com.meshguard.android.sync.OfflineFileSync
 
 class SharedViewModel(
     application: Application,
-    private val packetSender: PacketSender
+    private var packetSender: PacketSender
 ) : AndroidViewModel(application) {
+    
+    /**
+     * Updates the packet sender instance.
+     * This is used when the real PacketRelayManager becomes available.
+     */
+    fun updatePacketSender(newPacketSender: PacketSender) {
+        packetSender = newPacketSender
+    }
 
     private val permanentKeyManager = PermanentKeyManager(application)
     private val myPermanentKey = permanentKeyManager.generatePermanentKey()

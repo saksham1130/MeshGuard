@@ -67,14 +67,39 @@ class MeshGuardApplication : Application() {
         ViewModelProvider.AndroidViewModelFactory.getInstance(this).create(MainViewModel::class.java)
     }
 
-    lateinit var sharedViewModel: SharedViewModel
+    val sharedViewModel: SharedViewModel by lazy {
+        SharedViewModelFactory(this, DummyPacketSender()).create(SharedViewModel::class.java)
+    }
 
     override fun onCreate() {
-        super.onCreate()
-        _instance = this
-        createNotificationChannel()
-        // Eagerly trigger the lazy initialization of the mesh stack in the background.
-        // This will initialize myPeerID and the rest of the components off the main thread.
+        try {
+            super.onCreate()
+            _instance = this
+            createNotificationChannel()
+            
+            // Set initialized to false initially
+            _meshStackInitialized.value = false
+            
+            // Defer heavy initialization to avoid ANR during boot
+            meshCoroutineScope.launch {
+                try {
+                    // Shorter delay to improve app startup time
+                    kotlinx.coroutines.delay(1000)
+                    initializeMeshStack()
+                } catch (e: Exception) {
+                    Log.e("MeshGuardApplication", "Error in delayed initialization: ${e.message}", e)
+                    // Try to recover
+                    _meshStackInitialized.value = true
+                }
+            }
+        } catch (e: Exception) {
+            Log.e("MeshGuardApplication", "Fatal error in Application onCreate: ${e.message}", e)
+            // Set initialized to true to prevent blocking app startup
+            _meshStackInitialized.value = true
+        }
+    }
+    
+    private fun initializeMeshStack() {
         meshCoroutineScope.launch {
             try {
                 myPeerID = if (secureIdentityStateManager.hasIdentityData()) {
@@ -86,8 +111,8 @@ class MeshGuardApplication : Application() {
                 }
                 Log.d("MeshGuardApplication", "My Peer ID: $myPeerID")
 
-                // Add small delays to prevent CPU spikes
-                kotlinx.coroutines.delay(50)
+                // Increase delays to reduce CPU load
+                kotlinx.coroutines.delay(200)
 
                 messageHandler = MessageHandler(
                     context = applicationContext,
@@ -98,7 +123,7 @@ class MeshGuardApplication : Application() {
                     myPeerID = myPeerID
                 )
 
-                kotlinx.coroutines.delay(50)
+                kotlinx.coroutines.delay(200)
 
                 packetRelayManager = PacketRelayManager(
                     context = applicationContext,
@@ -108,7 +133,7 @@ class MeshGuardApplication : Application() {
                     myPeerID = myPeerID
                 )
 
-                kotlinx.coroutines.delay(50)
+                kotlinx.coroutines.delay(200)
 
                 packetProcessor = PacketProcessor(
                     context = applicationContext,
@@ -127,14 +152,15 @@ class MeshGuardApplication : Application() {
                 }
                 messageHandler.packetSender = packetRelayManager
 
-                kotlinx.coroutines.delay(100)
+                kotlinx.coroutines.delay(300)
 
-                sharedViewModel = SharedViewModelFactory(this@MeshGuardApplication, packetRelayManager).create(SharedViewModel::class.java)
+                // Update the sharedViewModel with the real packetRelayManager
+                (sharedViewModel as? SharedViewModel)?.updatePacketSender(packetRelayManager)
 
                 _meshStackInitialized.value = true
                 
                 // Start scanning after everything is initialized and UI is ready
-                kotlinx.coroutines.delay(200)
+                kotlinx.coroutines.delay(500)
                 packetRelayManager.start()
                 
             } catch (e: Exception) {

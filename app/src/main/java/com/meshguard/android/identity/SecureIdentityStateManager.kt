@@ -105,7 +105,8 @@ class SecureIdentityStateManager(private val context: Context) {
     /**
      * Save static key pair to secure storage
      */
-    suspend fun saveStaticKey(privateKey: Any, publicKey: PublicKey) {
+    @Suppress("UNUSED_PARAMETER")
+    suspend fun saveStaticKey(_privateKey: Any, _publicKey: PublicKey) {
         // This function is now simplified as generateNewIdentity handles initial saving.
         // If there's a need to update the key, a separate function should be created.
         Log.d(TAG, "Save static key called, but handled by generateNewIdentity for permanent key.")

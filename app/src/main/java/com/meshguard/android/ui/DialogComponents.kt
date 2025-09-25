@@ -1,11 +1,11 @@
 package com.meshguard.android.ui
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.AlertDialog
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.OutlinedTextField
-import androidx.compose.material.Text
-import androidx.compose.material.TextButton
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -27,14 +27,14 @@ fun PasswordPromptDialog(
     onDismiss: () -> Unit
 ) {
     if (show && channelName != null) {
-        val colors = MaterialTheme.colors
+        val colors = MaterialTheme.colorScheme
         
         AlertDialog(
             onDismissRequest = onDismiss,
             title = {
                 Text(
                     text = "Enter Channel Password",
-                    style = MaterialTheme.typography.h6,
+                    style = MaterialTheme.typography.headlineSmall,
                     color = colors.onSurface
                 )
             },
@@ -42,7 +42,7 @@ fun PasswordPromptDialog(
                 Column {
                     Text(
                         text = "Channel $channelName is password protected. Enter the password to join.",
-                        style = MaterialTheme.typography.body1,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = colors.onSurface
                     )
                     Spacer(modifier = Modifier.height(8.dp))
@@ -50,8 +50,8 @@ fun PasswordPromptDialog(
                     OutlinedTextField(
                         value = passwordInput,
                         onValueChange = onPasswordChange,
-                        label = { Text("Password", style = MaterialTheme.typography.body1) },
-                        textStyle = MaterialTheme.typography.body1.copy(
+                        label = { Text("Password", style = MaterialTheme.typography.bodyMedium) },
+                        textStyle = MaterialTheme.typography.bodyMedium.copy(
                             fontFamily = FontFamily.Monospace
                         )
                     )
@@ -61,7 +61,7 @@ fun PasswordPromptDialog(
                 TextButton(onClick = onConfirm) {
                     Text(
                         text = "Join",
-                        style = MaterialTheme.typography.body1,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = colors.primary
                     )
                 }
@@ -70,12 +70,12 @@ fun PasswordPromptDialog(
                 TextButton(onClick = onDismiss) {
                     Text(
                         text = "Cancel",
-                        style = MaterialTheme.typography.body1,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = colors.onSurface
                     )
                 }
             },
-            backgroundColor = colors.surface
+            containerColor = colors.surface
         )
     }
 }
@@ -86,14 +86,14 @@ fun AppInfoDialog(
     onDismiss: () -> Unit
 ) {
     if (show) {
-        val colors = MaterialTheme.colors
+        val colors = MaterialTheme.colorScheme
         
         AlertDialog(
             onDismissRequest = onDismiss,
             title = {
                 Text(
                     text = "About MeshGuard",
-                    style = MaterialTheme.typography.h6,
+                    style = MaterialTheme.typography.headlineSmall,
                     color = colors.onSurface
                 )
             },
@@ -105,7 +105,7 @@ fun AppInfoDialog(
                             "• Password-protected channels\n" +
                             "• Store-and-forward for offline peers\n\n" +
                             "Triple-click title to emergency clear all data",
-                    style = MaterialTheme.typography.body1,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = colors.onSurface
                 )
             },
@@ -113,12 +113,12 @@ fun AppInfoDialog(
                 TextButton(onClick = onDismiss) {
                     Text(
                         text = "OK",
-                        style = MaterialTheme.typography.body1,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = colors.primary
                     )
                 }
             },
-            backgroundColor = colors.surface
+            containerColor = colors.surface
         )
     }
 }

@@ -8,6 +8,8 @@ import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.BottomAppBar
@@ -121,9 +123,9 @@ fun PermissionCategoryCard(category: PermissionCategory) {
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
                 )
-                category.systemDescription?.let {
+                category.systemDescription?.let { description ->
                     Text(
-                        text = it,
+                        text = description,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
                     )
@@ -154,6 +156,9 @@ fun getPermissionIcon(type: PermissionType): ImageVector {
         PermissionType.NOTIFICATIONS -> Icons.Default.Notifications
         PermissionType.BATTERY_OPTIMIZATION -> Icons.Default.Settings
         PermissionType.NFC -> Icons.Default.Settings
+        PermissionType.MEDIA -> Icons.Filled.Settings
+        PermissionType.CAMERA -> Icons.Default.PhotoCamera
+        PermissionType.MICROPHONE -> Icons.Default.Mic
         PermissionType.OTHER -> Icons.Default.Settings
     }
 }

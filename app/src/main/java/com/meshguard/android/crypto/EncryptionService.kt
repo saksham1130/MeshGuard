@@ -44,7 +44,8 @@ class EncryptionService(private val context: Context) {
         return noiseService.getStaticPublicKeyData()
     }
     
-    fun signData(data: ByteArray): ByteArray? {
+    @Suppress("UNUSED_PARAMETER")
+    fun signData(_data: ByteArray): ByteArray? {
         return ByteArray(64)
     }
     
@@ -81,11 +82,13 @@ class EncryptionService(private val context: Context) {
         return decrypted
     }
     
-    fun sign(data: ByteArray): ByteArray {
+    @Suppress("UNUSED_PARAMETER")
+    fun sign(_data: ByteArray): ByteArray {
         return ByteArray(0)
     }
     
-    fun verify(signature: ByteArray, data: ByteArray, peerID: String): Boolean {
+    @Suppress("UNUSED_PARAMETER")
+    fun verify(_signature: ByteArray, _data: ByteArray, peerID: String): Boolean {
         return hasEstablishedSession(peerID)
     }
     
@@ -127,7 +130,8 @@ class EncryptionService(private val context: Context) {
         Log.d(TAG, "🗑️ Removed session for $peerID")
     }
     
-    fun updatePeerIDMapping(oldPeerID: String?, newPeerID: String, fingerprint: String) {
+    @Suppress("UNUSED_PARAMETER")
+    fun updatePeerIDMapping(oldPeerID: String?, newPeerID: String, _fingerprint: String) {
         oldPeerID?.let { establishedSessions.remove(it) }
         establishedSessions[newPeerID] = fingerprint
         noiseService.updatePeerIDMapping(oldPeerID, newPeerID, fingerprint)

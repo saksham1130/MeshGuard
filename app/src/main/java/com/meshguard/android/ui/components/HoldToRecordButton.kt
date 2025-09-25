@@ -31,7 +31,7 @@ fun HoldToRecordButton(
     
     Box(
         modifier = modifier
-            .size(56.dp)
+            .size(48.dp)
             .clip(CircleShape)
             .background(
                 if (isRecording) Color.Red else MaterialTheme.colorScheme.primary
@@ -53,7 +53,8 @@ fun HoldToRecordButton(
         Icon(
             imageVector = Icons.Default.Mic,
             contentDescription = "Record",
-            tint = Color.White
+            tint = Color.White,
+            modifier = Modifier.size(24.dp)
         )
     }
 }

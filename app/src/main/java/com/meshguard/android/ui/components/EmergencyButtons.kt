@@ -6,6 +6,7 @@ import androidx.compose.animation.core.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -131,7 +132,7 @@ fun EmergencyButtons(
                     )
                     
                     Icon(
-                        Icons.Default.VolumeOff,
+                        Icons.AutoMirrored.Filled.VolumeOff,
                         contentDescription = "Silent Emergency",
                         tint = Color.White.copy(alpha = alpha),
                         modifier = Modifier.size(48.dp)

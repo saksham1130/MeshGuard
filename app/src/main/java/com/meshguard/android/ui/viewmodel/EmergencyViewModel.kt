@@ -112,7 +112,13 @@ class EmergencyViewModel : ViewModel() {
         viewModelScope.launch {
             repeat(10) { // Vibrate SOS pattern 10 times
                 if (isAlarmPlaying) {
-                    vibrator.vibrate(VibrationEffect.createWaveform(pattern, -1))
+                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                        vibrator.vibrate(VibrationEffect.createWaveform(pattern, -1))
+                    } else {
+                        // Deprecated for API < 26
+                        @Suppress("DEPRECATION")
+                        vibrator.vibrate(pattern, -1)
+                    }
                     delay(3000)
                 }
             }

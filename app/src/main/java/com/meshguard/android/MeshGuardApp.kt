@@ -69,13 +69,11 @@ import kotlinx.coroutines.delay
 fun MeshGuardApp(mainViewModel: MainViewModel, sharedViewModel: SharedViewModel, permissionLauncher: ActivityResultLauncher<Array<String>>, onboardingCoordinator: OnboardingCoordinator, permissionCategories: List<com.meshguard.android.onboarding.PermissionCategory>) {
     val navController = rememberNavController()
     val onboardingState by mainViewModel.onboardingState.collectAsState()
-    val nickname by sharedViewModel.nickname.collectAsState()
     val hasSetNickname by sharedViewModel.hasSetNickname.collectAsState()
     var showSplash by remember { mutableStateOf(true) }
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
-    val isDarkTheme by sharedViewModel.isDarkTheme.collectAsState()
 
     LaunchedEffect(showSplash) {
         if (showSplash) {
