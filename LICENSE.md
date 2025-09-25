@@ -1,24 +1,32 @@
-This is free and unencumbered software released into the public domain.
+# MeshGuard License Agreement
 
-Anyone is free to copy, modify, publish, use, compile, sell, or
-distribute this software, either in source code form or as a compiled
-binary, for any purpose, commercial or non-commercial, and by any
-means.
+Copyright (c) 2025 [Saksham]
 
-In jurisdictions that recognize copyright laws, the author or authors
-of this software dedicate any and all copyright interest in the
-software to the public domain. We make this dedication for the benefit
-of the public at large and to the detriment of our heirs and
-successors. We intend this dedication to be an overt act of
-relinquishment in perpetuity of all present and future rights to this
-software under copyright law.
+MeshGuard is provided **free to use**, but it is **not open source**.  
+By downloading, installing, or using MeshGuard, you agree to the following terms:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
-OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-OTHER DEALINGS IN THE SOFTWARE.
+---
 
-For more information, please refer to <https://unlicense.org>
+## ✅ Permissions
+- You may **download, install, and use MeshGuard** for personal, educational, and non-commercial purposes.  
+- You may **share the original, unmodified APK** only through the official website or developer-approved sources.  
+
+---
+
+## ❌ Restrictions
+- You may **not copy, modify, or reverse engineer** the MeshGuard APK or its code.  
+- You may **not rebrand, repackage, or redistribute** MeshGuard under a different name or identity.  
+- You may **not mislead, impersonate, or falsely represent** MeshGuard or its developers.  
+- You may **not use MeshGuard** for illegal, malicious, or harmful activities.  
+
+---
+
+## ⚠️ Disclaimer
+MeshGuard is provided **"as is"** without any warranties, guarantees, or liabilities.  
+The developers are **not responsible for damages, misuse, or data loss** resulting from the use of this app.  
+
+---
+
+## 📌 Official Source
+For official releases, updates, and trusted downloads, visit:  
+👉 https://github.com/saksham1130/MeshGuard
